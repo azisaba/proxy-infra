@@ -38,6 +38,7 @@ resource "linode_firewall" "proxy" {
     linode_nodebalancer_node.proxy,
     linode_nodebalancer_node.proxy_25566,
     linode_nodebalancer_node.proxy_25567,
+    linode_nodebalancer_node.proxy_25568,
   ]
 
   lifecycle {

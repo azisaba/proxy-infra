@@ -1,7 +1,7 @@
 locals {
   common_tags                  = ["simpleproxy", "terraform"]
   nodebalancer_backend_ipv4    = ["192.168.255.0/24"]
-  nodebalancer_ports           = sort(distinct([tostring(var.proxy_port), "25566", "25567"]))
+  nodebalancer_ports           = sort(distinct([tostring(var.proxy_port), "25566", "25567", "25568"]))
   effective_proxy_allowed_ipv4 = var.enable_nodebalancer ? local.nodebalancer_backend_ipv4 : var.proxy_allowed_ipv4
   effective_proxy_allowed_ipv6 = var.enable_nodebalancer ? [] : var.proxy_allowed_ipv6
 }

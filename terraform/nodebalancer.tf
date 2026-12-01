@@ -99,3 +99,34 @@ resource "linode_nodebalancer_node" "proxy_25567" {
     replace_triggered_by = [linode_instance.proxy[count.index]]
   }
 }
+
+resource "linode_nodebalancer_config" "proxy_25568" {
+  count = var.enable_nodebalancer ? 1 : 0
+
+  nodebalancer_id = linode_nodebalancer.proxy[0].id
+  port            = 25568
+  protocol        = "tcp"
+  proxy_protocol  = var.nodebalancer_proxy_protocol
+  algorithm       = var.nodebalancer_algorithm
+  stickiness      = "none"
+
+  check          = "connection"
+  check_interval = 10
+  check_timeout  = 5
+  check_attempts = 3
+}
+
+resource "linode_nodebalancer_node" "proxy_25568" {
+  count = var.enable_nodebalancer ? var.instance_count : 0
+
+  nodebalancer_id = linode_nodebalancer.proxy[0].id
+  config_id       = linode_nodebalancer_config.proxy_25568[0].id
+  label           = linode_instance.proxy[count.index].label
+  address         = "${linode_instance.proxy[count.index].private_ip_address}:25568"
+  mode            = "accept"
+  weight          = 100
+
+  lifecycle {
+    replace_triggered_by = [linode_instance.proxy[count.index]]
+  }
+}

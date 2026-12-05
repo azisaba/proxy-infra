@@ -10,16 +10,16 @@ cloudflare_access_client_id: >-
 cloudflare_access_client_secret: >-
   {{ lookup('ansible.builtin.env', 'CLOUDFLARE_ACCESS_CLIENT_SECRET') }}
 cloudflare_mesh_backend_checks:
-  - host: 172.31.240.1
+  - host: 192.168.100.108
     port: 30500
-  - host: 172.31.240.4
+  - host: 192.168.100.110
     port: 30500
 simpleproxy_retired_backend_addresses:
-  - 10.0.0.108
-  - 10.0.0.110
-simpleproxy_required_backend_addresses:
   - 172.31.240.1
   - 172.31.240.4
+simpleproxy_required_backend_addresses:
+  - 192.168.100.108
+  - 192.168.100.110
 
 simpleproxy_admin_user: proxyadmin
 simpleproxy_admin_authorized_keys: []
